@@ -31,27 +31,27 @@ export type OrderParams = {
     r: boolean;
     /** Order type. */
     t:
-        | {
-            /** Limit order parameters. */
-            limit: {
-                /** Time-in-force. */
-                tif: TIF;
-            };
-        }
-        | {
-            /** Trigger order parameters. */
-            trigger: {
-                /** Is market order? */
-                isMarket: boolean;
-                /**
-                 * Trigger price.
-                 * @pattern ^[0-9]+(\.[0-9]+)?$
-                 */
-                triggerPx: string;
-                /** Indicates whether it is take profit or stop loss. */
-                tpsl: "tp" | "sl";
-            };
+    | {
+        /** Limit order parameters. */
+        limit: {
+            /** Time-in-force. */
+            tif: TIF;
         };
+    }
+    | {
+        /** Trigger order parameters. */
+        trigger: {
+            /** Is market order? */
+            isMarket: boolean;
+            /**
+             * Trigger price.
+             * @pattern ^[0-9]+(\.[0-9]+)?$
+             */
+            triggerPx: string;
+            /** Indicates whether it is take profit or stop loss. */
+            tpsl: "tp" | "sl";
+        };
+    };
     /** Client Order ID. */
     c?: Hex;
 };
@@ -359,18 +359,18 @@ export interface CreateVaultRequest {
 export interface CSignerActionRequest {
     /** Action to perform. */
     action:
-        | {
-            /** Type of action. */
-            type: "CSignerAction";
-            /** Jail the signer. */
-            jailSelf: null;
-        }
-        | {
-            /** Type of action. */
-            type: "CSignerAction";
-            /** Unjail the signer. */
-            unjailSelf: null;
-        };
+    | {
+        /** Type of action. */
+        type: "CSignerAction";
+        /** Jail the signer. */
+        jailSelf: null;
+    }
+    | {
+        /** Type of action. */
+        type: "CSignerAction";
+        /** Unjail the signer. */
+        unjailSelf: null;
+    };
     /** Unique request identifier (current timestamp in ms). */
     nonce: number;
     /** Cryptographic signature. */
@@ -390,67 +390,85 @@ export interface CSignerActionRequest {
 export interface CValidatorActionRequest {
     /** Action to perform. */
     action:
-        | {
-            /** Type of action. */
-            type: "CValidatorAction";
-            /** Profile changes to apply. */
-            changeProfile: {
-                /** Validator node IP address. */
-                node_ip:
-                    | {
-                        /** IP address. */
-                        Ip: string;
-                    }
-                    | null;
-                /** Validator name. */
-                name: string | null;
-                /** Validator description. */
-                description: string | null;
-                /** Validator jail status. */
-                unjailed: boolean;
-                /** Enable or disable delegations. */
-                disable_delegations: boolean | null;
-                /** Commission rate in basis points (1 = 0.0001%). */
-                commission_bps: number | null;
-                /** Signer address. */
-                signer: Hex | null;
-            };
-        }
-        | {
-            /** Type of action. */
-            type: "CValidatorAction";
-            /** Registration parameters. */
-            register: {
-                /** Validator profile information. */
-                profile: {
-                    /** Validator node IP address. */
-                    node_ip: {
-                        /** IP address. */
-                        Ip: string;
-                    };
-                    /** Validator name. */
-                    name: string;
-                    /** Validator description. */
-                    description: string;
-                    /** Whether delegations are disabled. */
-                    delegations_disabled: boolean;
-                    /** Commission rate in basis points (1 = 0.0001%). */
-                    commission_bps: number;
-                    /** Signer address. */
-                    signer: Hex;
-                };
-                /** Initial jail status. */
-                unjailed: boolean;
-                /** Initial stake amount in wei. */
-                initial_wei: number;
-            };
-        }
-        | {
-            /** Type of action. */
-            type: "CValidatorAction";
-            /** Unregister the validator. */
-            unregister: null;
+    | {
+        /** Type of action. */
+        type: "CValidatorAction";
+        /** Chain ID used for signing. */
+        signatureChainId: Hex;
+        /** HyperLiquid network. */
+        hyperliquidChain: "Mainnet" | "Testnet";
+        /** Profile changes to apply. */
+        changeProfile: {
+            /** Validator node IP address. */
+            node_ip:
+            | {
+                /** IP address. */
+                Ip: string;
+            }
+            | null;
+            /** Validator name. */
+            name: string | null;
+            /** Validator description. */
+            description: string | null;
+            /** Validator jail status. */
+            unjailed: boolean;
+            /** Enable or disable delegations. */
+            disable_delegations: boolean | null;
+            /** Commission rate in basis points (1 = 0.0001%). */
+            commission_bps: number | null;
+            /** Signer address. */
+            signer: Hex | null;
         };
+        /** Unique request identifier (current timestamp in ms). */
+        nonce: number;
+    }
+    | {
+        /** Type of action. */
+        type: "CValidatorAction";
+        /** Chain ID used for signing. */
+        signatureChainId: Hex;
+        /** HyperLiquid network. */
+        hyperliquidChain: "Mainnet" | "Testnet";
+        /** Registration parameters. */
+        register: {
+            /** Validator profile information. */
+            profile: {
+                /** Validator node IP address. */
+                node_ip: {
+                    /** IP address. */
+                    Ip: string;
+                };
+                /** Validator name. */
+                name: string;
+                /** Validator description. */
+                description: string;
+                /** Whether delegations are disabled. */
+                delegations_disabled: boolean;
+                /** Commission rate in basis points (1 = 0.0001%). */
+                commission_bps: number;
+                /** Signer address. */
+                signer: Hex;
+            };
+            /** Initial jail status. */
+            unjailed: boolean;
+            /** Initial stake amount in wei. */
+            initial_wei: number;
+        };
+        /** Unique request identifier (current timestamp in ms). */
+        nonce: number;
+    }
+    | {
+        /** Type of action. */
+        type: "CValidatorAction";
+        /** Chain ID used for signing. */
+        signatureChainId: Hex;
+        /** HyperLiquid network. */
+        hyperliquidChain: "Mainnet" | "Testnet";
+        /** Unregister the validator. */
+        unregister: null;
+        /** Unique request identifier (current timestamp in ms). */
+        nonce: number;
+    };
     /** Unique request identifier (current timestamp in ms). */
     nonce: number;
     /** Cryptographic signature. */
@@ -552,49 +570,49 @@ export interface MultiSigRequest {
             outerSigner: Hex;
             /** The underlying action to be executed through multi-sig. */
             action:
-                | ApproveAgentRequest["action"]
-                | ApproveBuilderFeeRequest["action"]
-                | BatchModifyRequest["action"]
-                | CancelRequest["action"]
-                | CancelByCloidRequest["action"]
-                | CDepositRequest["action"]
-                | ClaimRewardsRequest["action"]
-                | (
-                    | ConvertToMultiSigUserRequest["action"]
-                    | ConvertToMultiSigUserRequestWithoutStringify["action"]
-                )
-                | CreateSubAccountRequest["action"]
-                | CreateVaultRequest["action"]
-                | CSignerActionRequest["action"]
-                | CValidatorActionRequest["action"]
-                | CWithdrawRequest["action"]
-                | EvmUserModifyRequest["action"]
-                | ModifyRequest["action"]
-                | MultiSigRequest["action"]
-                | OrderRequest["action"]
-                | PerpDeployRequest["action"]
-                | RegisterReferrerRequest["action"]
-                | ReserveRequestWeightRequest["action"]
-                | ScheduleCancelRequest["action"]
-                | SetDisplayNameRequest["action"]
-                | SetReferrerRequest["action"]
-                | SpotDeployRequest["action"]
-                | SpotSendRequest["action"]
-                | SpotUserRequest["action"]
-                | SubAccountModifyRequest["action"]
-                | SubAccountSpotTransferRequest["action"]
-                | SubAccountTransferRequest["action"]
-                | TokenDelegateRequest["action"]
-                | TwapCancelRequest["action"]
-                | TwapOrderRequest["action"]
-                | UpdateIsolatedMarginRequest["action"]
-                | UpdateLeverageRequest["action"]
-                | UsdClassTransferRequest["action"]
-                | UsdSendRequest["action"]
-                | VaultDistributeRequest["action"]
-                | VaultModifyRequest["action"]
-                | VaultTransferRequest["action"]
-                | Withdraw3Request["action"];
+            | ApproveAgentRequest["action"]
+            | ApproveBuilderFeeRequest["action"]
+            | BatchModifyRequest["action"]
+            | CancelRequest["action"]
+            | CancelByCloidRequest["action"]
+            | CDepositRequest["action"]
+            | ClaimRewardsRequest["action"]
+            | (
+                | ConvertToMultiSigUserRequest["action"]
+                | ConvertToMultiSigUserRequestWithoutStringify["action"]
+            )
+            | CreateSubAccountRequest["action"]
+            | CreateVaultRequest["action"]
+            | CSignerActionRequest["action"]
+            | CValidatorActionRequest["action"]
+            | CWithdrawRequest["action"]
+            | EvmUserModifyRequest["action"]
+            | ModifyRequest["action"]
+            | MultiSigRequest["action"]
+            | OrderRequest["action"]
+            | PerpDeployRequest["action"]
+            | RegisterReferrerRequest["action"]
+            | ReserveRequestWeightRequest["action"]
+            | ScheduleCancelRequest["action"]
+            | SetDisplayNameRequest["action"]
+            | SetReferrerRequest["action"]
+            | SpotDeployRequest["action"]
+            | SpotSendRequest["action"]
+            | SpotUserRequest["action"]
+            | SubAccountModifyRequest["action"]
+            | SubAccountSpotTransferRequest["action"]
+            | SubAccountTransferRequest["action"]
+            | TokenDelegateRequest["action"]
+            | TwapCancelRequest["action"]
+            | TwapOrderRequest["action"]
+            | UpdateIsolatedMarginRequest["action"]
+            | UpdateLeverageRequest["action"]
+            | UsdClassTransferRequest["action"]
+            | UsdSendRequest["action"]
+            | VaultDistributeRequest["action"]
+            | VaultModifyRequest["action"]
+            | VaultTransferRequest["action"]
+            | Withdraw3Request["action"];
         };
     };
     /** Unique request identifier (current timestamp in ms). */
@@ -654,57 +672,57 @@ export interface OrderRequest {
 export interface PerpDeployRequest {
     /** Action to perform. */
     action:
-        | {
-            /** Type of action. */
-            type: "perpDeploy";
-            /** Parameters for registering a new perpetual asset. */
-            registerAsset: {
-                /** Max gas in native token wei. If not provided, then uses current deploy auction price. */
-                maxGas: number | null;
-                /** Contains new asset listing parameters. */
-                assetRequest: {
-                    /** Coin symbol for the new asset. */
-                    coin: string;
-                    /** Number of decimal places for size. */
-                    szDecimals: number;
-                    /**
-                     * Initial oracle price for the asset.
-                     * @pattern ^[0-9]+(\.[0-9]+)?$
-                     */
-                    oraclePx: string;
-                    /** Margin table identifier for risk management. */
-                    marginTableId: number;
-                    /** Whether the asset can only be traded with isolated margin. */
-                    onlyIsolated: boolean;
-                };
-                /** Name of the dex. */
-                dex: string;
-                /** Contains new dex parameters. */
-                schema:
-                    | {
-                        /** Full name of the dex. */
-                        fullName: string;
-                        /** Collateral token index. */
-                        collateralToken: number;
-                        /** User to update oracles. If not provided, then deployer is assumed to be oracle updater. */
-                        oracleUpdater: Hex | null;
-                    }
-                    | null;
+    | {
+        /** Type of action. */
+        type: "perpDeploy";
+        /** Parameters for registering a new perpetual asset. */
+        registerAsset: {
+            /** Max gas in native token wei. If not provided, then uses current deploy auction price. */
+            maxGas: number | null;
+            /** Contains new asset listing parameters. */
+            assetRequest: {
+                /** Coin symbol for the new asset. */
+                coin: string;
+                /** Number of decimal places for size. */
+                szDecimals: number;
+                /**
+                 * Initial oracle price for the asset.
+                 * @pattern ^[0-9]+(\.[0-9]+)?$
+                 */
+                oraclePx: string;
+                /** Margin table identifier for risk management. */
+                marginTableId: number;
+                /** Whether the asset can only be traded with isolated margin. */
+                onlyIsolated: boolean;
             };
-        }
-        | {
-            /** Type of action. */
-            type: "perpDeploy";
-            /** Parameters for setting oracle and mark prices for assets. */
-            setOracle: {
-                /** Name of the dex. */
-                dex: string;
-                /** A list (sorted by key) of asset and oracle prices. */
-                oraclePxs: [string, string][];
-                /** An outer list of inner lists (inner list sorted by key) of asset and mark prices. */
-                markPxs: [string, string][][];
-            };
+            /** Name of the dex. */
+            dex: string;
+            /** Contains new dex parameters. */
+            schema:
+            | {
+                /** Full name of the dex. */
+                fullName: string;
+                /** Collateral token index. */
+                collateralToken: number;
+                /** User to update oracles. If not provided, then deployer is assumed to be oracle updater. */
+                oracleUpdater: Hex | null;
+            }
+            | null;
         };
+    }
+    | {
+        /** Type of action. */
+        type: "perpDeploy";
+        /** Parameters for setting oracle and mark prices for assets. */
+        setOracle: {
+            /** Name of the dex. */
+            dex: string;
+            /** A list (sorted by key) of asset and oracle prices. */
+            oraclePxs: [string, string][];
+            /** An outer list of inner lists (inner list sorted by key) of asset and mark prices. */
+            markPxs: [string, string][][];
+        };
+    };
     /** Unique request identifier (current timestamp in ms). */
     nonce: number;
     /** Cryptographic signature. */
@@ -843,100 +861,100 @@ export interface SetReferrerRequest {
 export interface SpotDeployRequest {
     /** Action to perform. */
     action:
-        | {
-            /** Type of action. */
-            type: "spotDeploy";
-            /** Genesis parameters. */
-            genesis: {
-                /** Token identifier. */
-                token: number;
-                /**
-                 * Maximum token supply.
-                 * @pattern ^[0-9]+(\.[0-9]+)?$
-                 */
-                maxSupply: string;
-                /** Set hyperliquidity balance to 0. */
-                noHyperliquidity?: true;
-            };
-        }
-        | {
-            /** Type of action. */
-            type: "spotDeploy";
-            /** Register hyperliquidity parameters. */
-            registerHyperliquidity: {
-                /** Spot index (distinct from base token index). */
-                spot: number;
-                /**
-                 * Starting price for liquidity seeding.
-                 * @pattern ^[0-9]+(\.[0-9]+)?$
-                 */
-                startPx: string;
-                /**
-                 * Order size as a float (not in wei).
-                 * @pattern ^[0-9]+(\.[0-9]+)?$
-                 */
-                orderSz: string;
-                /** Total number of orders to place. */
-                nOrders: number;
-                /** Number of levels to seed with USDC. */
-                nSeededLevels?: number;
-            };
-        }
-        | {
-            /** Type of action. */
-            type: "spotDeploy";
-            /** Register spot parameters. */
-            registerSpot: {
-                /** Tuple containing base and quote token indices. */
-                tokens: [number, number];
-            };
-        }
-        | {
-            /** Type of action. */
-            type: "spotDeploy";
-            /** Register token parameters. */
-            registerToken2: {
-                /** Token specifications. */
-                spec: {
-                    /** Token name. */
-                    name: string;
-                    /** Number of decimals for token size. */
-                    szDecimals: number;
-                    /** Number of decimals for token amounts in wei. */
-                    weiDecimals: number;
-                };
-                /** Maximum gas allowed for registration. */
-                maxGas: number;
-                /** Optional full token name. */
-                fullName?: string;
-            };
-        }
-        | {
-            /** Type of action. */
-            type: "spotDeploy";
-            /** Set deployer trading fee share parameters. */
-            setDeployerTradingFeeShare: {
-                /** Token identifier. */
-                token: number;
-                /** The deployer trading fee share. Range is 0% to 100%. */
-                share: `${string}%`;
-            };
-        }
-        | {
-            /** Type of action. */
-            type: "spotDeploy";
-            /** User genesis parameters. */
-            userGenesis: {
-                /** Token identifier. */
-                token: number;
-                /** Array of tuples: [user address, genesis amount in wei]. */
-                userAndWei: [Hex, string][];
-                /** Array of tuples: [existing token identifier, genesis amount in wei]. */
-                existingTokenAndWei: [number, string][];
-                /** Array of tuples: [user address, blacklist status] (`true` for blacklist, `false` to remove existing blacklisted user). */
-                blacklistUsers?: [Hex, boolean][];
-            };
+    | {
+        /** Type of action. */
+        type: "spotDeploy";
+        /** Genesis parameters. */
+        genesis: {
+            /** Token identifier. */
+            token: number;
+            /**
+             * Maximum token supply.
+             * @pattern ^[0-9]+(\.[0-9]+)?$
+             */
+            maxSupply: string;
+            /** Set hyperliquidity balance to 0. */
+            noHyperliquidity?: true;
         };
+    }
+    | {
+        /** Type of action. */
+        type: "spotDeploy";
+        /** Register hyperliquidity parameters. */
+        registerHyperliquidity: {
+            /** Spot index (distinct from base token index). */
+            spot: number;
+            /**
+             * Starting price for liquidity seeding.
+             * @pattern ^[0-9]+(\.[0-9]+)?$
+             */
+            startPx: string;
+            /**
+             * Order size as a float (not in wei).
+             * @pattern ^[0-9]+(\.[0-9]+)?$
+             */
+            orderSz: string;
+            /** Total number of orders to place. */
+            nOrders: number;
+            /** Number of levels to seed with USDC. */
+            nSeededLevels?: number;
+        };
+    }
+    | {
+        /** Type of action. */
+        type: "spotDeploy";
+        /** Register spot parameters. */
+        registerSpot: {
+            /** Tuple containing base and quote token indices. */
+            tokens: [number, number];
+        };
+    }
+    | {
+        /** Type of action. */
+        type: "spotDeploy";
+        /** Register token parameters. */
+        registerToken2: {
+            /** Token specifications. */
+            spec: {
+                /** Token name. */
+                name: string;
+                /** Number of decimals for token size. */
+                szDecimals: number;
+                /** Number of decimals for token amounts in wei. */
+                weiDecimals: number;
+            };
+            /** Maximum gas allowed for registration. */
+            maxGas: number;
+            /** Optional full token name. */
+            fullName?: string;
+        };
+    }
+    | {
+        /** Type of action. */
+        type: "spotDeploy";
+        /** Set deployer trading fee share parameters. */
+        setDeployerTradingFeeShare: {
+            /** Token identifier. */
+            token: number;
+            /** The deployer trading fee share. Range is 0% to 100%. */
+            share: `${string}%`;
+        };
+    }
+    | {
+        /** Type of action. */
+        type: "spotDeploy";
+        /** User genesis parameters. */
+        userGenesis: {
+            /** Token identifier. */
+            token: number;
+            /** Array of tuples: [user address, genesis amount in wei]. */
+            userAndWei: [Hex, string][];
+            /** Array of tuples: [existing token identifier, genesis amount in wei]. */
+            existingTokenAndWei: [number, string][];
+            /** Array of tuples: [user address, blacklist status] (`true` for blacklist, `false` to remove existing blacklisted user). */
+            blacklistUsers?: [Hex, boolean][];
+        };
+    };
     /** Unique request identifier (current timestamp in ms). */
     nonce: number;
     /** Cryptographic signature. */

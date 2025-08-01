@@ -187,6 +187,8 @@ export const actionSorter = {
         if ("changeProfile" in action) {
             return {
                 type: action.type,
+                signatureChainId: action.signatureChainId,
+                hyperliquidChain: action.hyperliquidChain,
                 changeProfile: {
                     node_ip: action.changeProfile.node_ip,
                     name: action.changeProfile.name,
@@ -196,10 +198,13 @@ export const actionSorter = {
                     commission_bps: action.changeProfile.commission_bps,
                     signer: action.changeProfile.signer?.toLowerCase() as `0x${string}` | null,
                 },
+                nonce: action.nonce,
             };
         } else if ("register" in action) {
             return {
                 type: action.type,
+                signatureChainId: action.signatureChainId,
+                hyperliquidChain: action.hyperliquidChain,
                 register: {
                     profile: {
                         node_ip: {
@@ -214,11 +219,15 @@ export const actionSorter = {
                     unjailed: action.register.unjailed,
                     initial_wei: action.register.initial_wei,
                 },
+                nonce: action.nonce,
             };
         } else {
             return {
                 type: action.type,
+                signatureChainId: action.signatureChainId,
+                hyperliquidChain: action.hyperliquidChain,
                 unregister: action.unregister,
+                nonce: action.nonce,
             };
         }
     },
@@ -712,6 +721,12 @@ export const userSignedActionEip712Types = {
             { name: "destination", type: "string" },
             { name: "amount", type: "string" },
             { name: "time", type: "uint64" },
+        ],
+    },
+    CValidatorAction: {
+        "HyperliquidTransaction:CValidatorAction": [
+            { name: "hyperliquidChain", type: "string" },
+            { name: "nonce", type: "uint64" },
         ],
     },
 };
